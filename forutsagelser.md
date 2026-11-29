@@ -23,6 +23,6 @@ Regler:
 
 ## Tre meningar med egna ord
 
-1. JavaScript väntar inte på `setTimeout`, utan ...
-2. En promise har tre tillstånd: ...
-3. `then` körs alltid ...
+1. JavaScript väntar inte på `setTimeout`, utan ... continue executing then the callback is done when time is expired
+2. En promise har tre tillstånd: ... fullfilled , rejected , pending
+3. `then` körs alltid ... when the promiss is fullfilled successfully
