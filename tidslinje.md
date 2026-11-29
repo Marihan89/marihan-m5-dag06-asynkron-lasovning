@@ -11,27 +11,27 @@ Förklaring:
 
 ## Snutt 5
 
-| Steg | Vad händer | Stacken | Microtask-kön | Task-kön | Utskrift hittills |
-|---|---|---|---|---|---|
-| 1 | setTimeout anropas | | | | |
-| 2 | Promise.resolve().then(...) anropas | | | | |
-| 3 | console.log("sync") | | | | |
-| 4 | Stacken tom: vad körs först? | | | | |
-| 5 | Nästa | | | | |
+| Steg | Vad händer                          | Stacken      | Microtask-kön | Task-kön   | Utskrift hittills     |
+| ---- | ----------------------------------- | ------------ | ------------- | ---------- | --------------------- |
+| 1    | setTimeout anropas                  | none         | none          | settimeout | none                  |
+| 2    | Promise.resolve().then(...) anropas | none         | promise       | settimeout | none                  |
+| 3    | console.log("sync")                 | log(sync)    | promis        | settimeout | "Sync"                |
+| 4    | Stacken tom: vad körs först?        | log(promise) | none          | settimeout | sync / promise        |
+| 5    | Nästa                               | settimeout   | none          | none       | sync/promis /timeout" |
 
 ## Snutt 10
 
-| Steg | Vad händer | Stacken | Microtask-kön | Task-kön | Utskrift hittills |
-|---|---|---|---|---|---|
-| 1 | console.log("1") | | | | |
-| 2 | första setTimeout | | | | |
-| 3 | Promise.resolve().then(3) | | | | |
-| 4 | andra setTimeout | | | | |
-| 5 | console.log("6") | | | | |
-| 6 | stacken tom, microtask-kön först | | | | |
-| 7 | första tasken | | | | |
-| 8 | andra tasken | | | | |
-| 9 | microtask 5 | | | | |
+| Steg | Vad händer                       | Stacken  | Microtask-kön | Task-kön           | Utskrift hittills       |
+| ---- | -------------------------------- | -------- | ------------- | ------------------ | ----------------------- |
+| 1    | console.log("1")                 | log("1") | none          | none               | "1"                     |
+| 2    | första setTimeout                | none     | none          | settime1           | "1"                     |
+| 3    | Promise.resolve().then(3)        | none     | log("3")      | settime1           | "1"                     |
+| 4    | andra setTimeout                 | none     | log("3")      | settime1 /settime2 | "1"                     |
+| 5    | console.log("6")                 | log("6") | log("3")      | settime1 /settime2 | "1"/"6"                 |
+| 6    | stacken tom, microtask-kön först | log("3") | none          | settime1 /settime2 | "1"/"6"/"3"             |
+| 7    | första tasken                    | log("2") | none          | settime2           | "1"/"6"/"3","2"         |
+| 8    | andra tasken                     | log("4") | log("5")      | none               | "1"/"6"/"3","2","4"     |
+| 9    | microtask 5                      | log("5") | none          | none               | "1"/"6"/"3","2","4","5" |
 
 ## Min förklaring i en mening
 
